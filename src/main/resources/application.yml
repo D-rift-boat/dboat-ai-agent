@@ -20,9 +20,13 @@ springdoc:
   group-configs:
     - group: 'default'
       paths-to-match: '/**'
-      packages-to-scan: com.dboat.dboataiagent.controller
+      packages-to-scan: com.dboat.dboataiagent.controller,com.dboat.dboataiagent.demo.controller
 # knife4j???????????????
 knife4j:
   enable: true
   setting:
     language: zh_cn
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG

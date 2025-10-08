@@ -18,8 +18,8 @@ public class SpringAiInvoke implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		ChatResponse chatResponse = dashscopeChatModel.call(new Prompt("你好呀"));
-		String text = chatResponse.getResult().getOutput().getText();
-		System.out.println(text);
+		//ChatResponse chatResponse = dashscopeChatModel.call(new Prompt("你好呀"));
+		//String text = chatResponse.getResult().getOutput().getText();
+		//System.out.println(text);
 	}
 }

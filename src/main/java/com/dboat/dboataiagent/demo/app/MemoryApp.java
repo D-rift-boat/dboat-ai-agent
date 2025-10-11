@@ -1,7 +1,7 @@
 package com.dboat.dboataiagent.demo.app;
 
 
-import com.dboat.dboataiagent.demo.advisor.ReReadingAdvisor;
+import com.dboat.dboataiagent.advisor.ReReadingAdvisor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;

@@ -1,4 +1,4 @@
-package com.dboat.dboataiagent.demo.advisor;
+package com.dboat.dboataiagent.advisor;
 
 import org.springframework.ai.chat.client.ChatClientRequest;
 import org.springframework.ai.chat.client.ChatClientResponse;
@@ -16,7 +16,8 @@ public class ReReadingAdvisor implements BaseAdvisor {
 
 	private final String re2AdviseTemplate;
 
-	private int order = 0;
+	//   拦截器执行顺序  默认的日志打印器  是 0 
+	private int order = -1;
 
 	public ReReadingAdvisor() {
 		this(DEFAULT_RE2_ADVISE_TEMPLATE);
@@ -34,6 +35,8 @@ public class ReReadingAdvisor implements BaseAdvisor {
 			.build()
 			.render();
 
+		chatClientRequest.context().put("test", chatClientRequest.prompt().getUserMessage().getText());
+
 		return chatClientRequest.mutate()
 			.prompt(chatClientRequest.prompt().augmentUserMessage(augmentedUserText))
 			.build();
@@ -41,6 +44,8 @@ public class ReReadingAdvisor implements BaseAdvisor {
 
 	@Override
 	public ChatClientResponse after(ChatClientResponse chatClientResponse, AdvisorChain advisorChain) {
+		Map<String, Object> context = chatClientResponse.context();
+		System.out.println(context);
 		return chatClientResponse;
 	}
 

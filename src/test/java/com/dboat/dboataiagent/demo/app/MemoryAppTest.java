@@ -38,4 +38,9 @@ class MemoryAppTest {
 		FishingReport fishingReport = memoryApp.doChatWithFormat("今晚6.30-8点黄金窗口期，因为水位大幅下降 导致窝子里没有鱼了？", "1");
 		System.out.println(fishingReport);
 	}
+
+	@Test
+	void doChatWithFormatByPromptTemplate() {
+		FishingReport fishingReport = memoryApp.doChatWithFormatByPromptTemplate("我现在用蚯蚓和玉米钓 怎么样？", "2");
+	}
 }

@@ -11,15 +11,30 @@ import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.chat.prompt.SystemPromptTemplate;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.Map;
 
 @Component
 @Slf4j
 public class MemoryApp {
 
 	private final ChatClient chatClient;
+
+	// 从类路径资源加载系统提示模板
+	@Value("classpath:/prompts/system-message.txt")
+	private Resource systemResource;
+
 
 	public MemoryApp(ChatModel dashscopeChatModel) {
 		// 初始化基于内存的对话记忆
@@ -74,6 +89,30 @@ public class MemoryApp {
 				.prompt()
 				.user(message)
 				.system("你是野钓顾问，每次回答都生成一个标题为{用户名}的垂钓report,内容为列表")
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.call()
+				.entity(FishingReport.class);  // 结构化输出bean对象
+
+		log.info("{}", report);
+		return report;
+	}
+
+	/**
+	 * 结构化输出
+	 *
+	 * @param message
+	 * @param chatId
+	 */
+	public FishingReport doChatWithFormatByPromptTemplate(String message, String chatId) {
+
+		// 直接使用资源创建模板
+		SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(systemResource);
+		Message systemMessage = systemPromptTemplate.createMessage(Map.of("userName", "张小敬", "systemName", "姜尚"));
+		Prompt prompt = new Prompt(List.of(systemMessage));
+
+		FishingReport report = chatClient
+				.prompt(prompt)
+				.user(message)
 				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
 				.call()
 				.entity(FishingReport.class);  // 结构化输出bean对象

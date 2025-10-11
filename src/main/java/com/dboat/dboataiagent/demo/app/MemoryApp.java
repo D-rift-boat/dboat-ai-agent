@@ -8,16 +8,16 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.chat.memory.ChatMemory;
-import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
-import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.messages.Message;
-import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.chat.prompt.SystemPromptTemplate;
+import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
+import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
@@ -114,6 +114,44 @@ public class MemoryApp {
 				.prompt(prompt)
 				.user(message)
 				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.call()
+				.entity(FishingReport.class);  // 结构化输出bean对象
+
+		log.info("{}", report);
+		return report;
+	}
+
+	@jakarta.annotation.Resource
+	private VectorStore  appVectorStore;
+
+	/**
+	 * 向量增强检索
+	 *
+	 * @param message
+	 * @param chatId
+	 */
+	public FishingReport doChatWithVectorStore(String message, String chatId) {
+
+		// 直接使用资源创建模板
+		SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(systemResource);
+		Message systemMessage = systemPromptTemplate.createMessage(Map.of("userName", "张小敬", "systemName", "姜尚"));
+		Prompt prompt = new Prompt(List.of(systemMessage));
+
+		// 创建向量库增强检索advisor
+		Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
+				.documentRetriever(VectorStoreDocumentRetriever.builder()
+						// 相似度阈值
+						.similarityThreshold(0.50)
+						.vectorStore(appVectorStore)
+						.build())
+				.build();
+
+		FishingReport report = chatClient
+				.prompt(prompt)
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				// 开启向量库增强检索
+				.advisors(retrievalAugmentationAdvisor)
 				.call()
 				.entity(FishingReport.class);  // 结构化输出bean对象
 

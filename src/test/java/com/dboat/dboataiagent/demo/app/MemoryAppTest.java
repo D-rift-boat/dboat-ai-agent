@@ -43,4 +43,9 @@ class MemoryAppTest {
 	void doChatWithFormatByPromptTemplate() {
 		FishingReport fishingReport = memoryApp.doChatWithFormatByPromptTemplate("我现在用蚯蚓和玉米钓 怎么样？", "2");
 	}
+
+	@Test
+	void doChatWithVectorStore() {
+		FishingReport fishingReport = memoryApp.doChatWithVectorStore("水位更加下降了 我目标是钓鲤鱼、草鱼怎么搞", "2");
+	}
 }

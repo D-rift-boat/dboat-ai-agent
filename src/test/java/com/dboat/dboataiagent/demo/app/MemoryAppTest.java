@@ -1,5 +1,6 @@
 package com.dboat.dboataiagent.demo.app;
 
+import com.dboat.dboataiagent.entity.FishingReport;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,7 +31,11 @@ class MemoryAppTest {
 	//	第二轮
 		chat = memoryApp.dochat("我是谁？", uuid);
 		System.out.println(chat);
+	}
 
-
+	@Test
+	void doChatFormat(){
+		FishingReport fishingReport = memoryApp.doChatWithFormat("今晚6.30-8点黄金窗口期，因为水位大幅下降 导致窝子里没有鱼了？", "1");
+		System.out.println(fishingReport);
 	}
 }

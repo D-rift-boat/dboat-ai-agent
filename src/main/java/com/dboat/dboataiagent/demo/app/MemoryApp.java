@@ -2,6 +2,8 @@ package com.dboat.dboataiagent.demo.app;
 
 
 import com.dboat.dboataiagent.advisor.ReReadingAdvisor;
+import com.dboat.dboataiagent.chatmermory.FileBasedChatMemory;
+import com.dboat.dboataiagent.entity.FishingReport;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
@@ -20,18 +22,21 @@ public class MemoryApp {
 	private final ChatClient chatClient;
 
 	public MemoryApp(ChatModel dashscopeChatModel) {
-
-
 		// 初始化基于内存的对话记忆
-		MessageWindowChatMemory chatMemory = MessageWindowChatMemory.builder()
-				.chatMemoryRepository(new InMemoryChatMemoryRepository())
-				.maxMessages(10)
-				.build();
+		//MessageWindowChatMemory chatMemory = MessageWindowChatMemory.builder()
+		//		.chatMemoryRepository(new InMemoryChatMemoryRepository())
+		//		.maxMessages(10)
+		//		.build();
+
+        // 初始化基于文件的对话记忆
+        String fileDir = System.getProperty("user.dir") + "/tmp/chat-memory";
+        ChatMemory chatMemory = new FileBasedChatMemory(fileDir);
 
 		this.chatClient = ChatClient
 				.builder(dashscopeChatModel)
-				.defaultSystem("你是野钓顾问")
-				.defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build(),
+				//.defaultSystem("你是野钓顾问")
+				.defaultAdvisors(
+						MessageChatMemoryAdvisor.builder(chatMemory).build(), //持久化会话记忆
 						new ReReadingAdvisor(),     // 自定义重读问题拦截器  减少幻读  精准理解问题  但是token开销大 通常不使用
 						new SimpleLoggerAdvisor() // 打印日志  需要手动置为debug级别
 				)
@@ -48,6 +53,7 @@ public class MemoryApp {
 	public String dochat(String message, String chatId) {
 		ChatResponse chatResponse = chatClient
 				.prompt()
+				.system("你是野钓顾问")
 				.user(message)
 				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
 				.call()
@@ -56,4 +62,25 @@ public class MemoryApp {
 		log.info("{}", chatResponse.getResult().getOutput().getText());
 		return text;
 	}
+
+	/**
+	 * 结构化输出
+	 *
+	 * @param message
+	 * @param chatId
+	 */
+	public FishingReport doChatWithFormat(String message, String chatId) {
+		FishingReport report = chatClient
+				.prompt()
+				.user(message)
+				.system("你是野钓顾问，每次回答都生成一个标题为{用户名}的垂钓report,内容为列表")
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.call()
+				.entity(FishingReport.class);  // 结构化输出bean对象
+
+		log.info("{}", report);
+		return report;
+	}
+
+
 }

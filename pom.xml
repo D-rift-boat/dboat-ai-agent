@@ -63,6 +63,22 @@
             <version>1.2.83</version> <!-- 推荐使用较新的稳定版本，避免旧版本安全问题 -->
         </dependency>
 
+        <!--结构化输出-->
+        <dependency>
+            <groupId>com.github.victools</groupId>
+            <artifactId>jsonschema-generator</artifactId>
+            <version>4.38.0</version>
+        </dependency>
+
+        <!--序列化-->
+        <dependency>
+            <groupId>com.esotericsoftware</groupId>
+            <artifactId>kryo</artifactId>
+            <version>5.6.2</version>
+        </dependency>
+
+
+
         <!--调用 阿里大模型-->
         <dependency>
             <groupId>com.alibaba</groupId>

@@ -35,6 +35,9 @@ public class MemoryApp {
 	@Value("classpath:/prompts/system-message.txt")
 	private Resource systemResource;
 
+	@jakarta.annotation.Resource
+	private ChatClient dashScopeChatClientWithLocalMemory;
+
 
 	public MemoryApp(ChatModel dashscopeChatModel) {
 		// 初始化基于内存的对话记忆
@@ -152,6 +155,46 @@ public class MemoryApp {
 				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
 				// 开启向量库增强检索
 				.advisors(retrievalAugmentationAdvisor)
+				.call()
+				.entity(FishingReport.class);  // 结构化输出bean对象
+
+		log.info("{}", report);
+		return report;
+	}
+
+	@jakarta.annotation.Resource
+	private Advisor fishDashScopeRetrievalAdvisor;
+
+	/**
+	 * 基于本地内存向量库 增强检索
+	 *
+	 * @param message
+	 * @param chatId
+	 */
+	public FishingReport doChatWithDashVectorStore(String message, String chatId) {
+
+		// 直接使用资源创建模板
+		SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(systemResource);
+		Message systemMessage = systemPromptTemplate.createMessage(Map.of("userName", "张小敬", "systemName", "姜尚"));
+		Prompt prompt = new Prompt(List.of(systemMessage));
+
+
+
+		// 创建向量库增强检索advisor
+		Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
+				.documentRetriever(VectorStoreDocumentRetriever.builder()
+						// 相似度阈值
+						.similarityThreshold(0.50)
+						.vectorStore(appVectorStore)
+						.build())
+				.build();
+
+		FishingReport report = dashScopeChatClientWithLocalMemory
+				.prompt(prompt)
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				// 开启向量库增强检索
+				.advisors(fishDashScopeRetrievalAdvisor) //阿里云向量库检索增强
 				.call()
 				.entity(FishingReport.class);  // 结构化输出bean对象
 

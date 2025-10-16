@@ -48,4 +48,9 @@ class MemoryAppTest {
 	void doChatWithVectorStore() {
 		FishingReport fishingReport = memoryApp.doChatWithVectorStore("水位更加下降了 我目标是钓鲤鱼、草鱼怎么搞", "2");
 	}
+
+	@Test
+	void doChatWithDashVectorStore() {
+		FishingReport fishingReport = memoryApp.doChatWithDashVectorStore("现在是2025.10.16 我在浙江千岛湖  我目标是钓鲤鱼、草鱼怎么搞", "3");
+	}
 }

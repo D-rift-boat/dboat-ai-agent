@@ -125,7 +125,7 @@ public class MemoryApp {
 	private VectorStore  appVectorStore;
 
 	/**
-	 * 向量增强检索
+	 * 基于本地内存向量库 增强检索
 	 *
 	 * @param message
 	 * @param chatId

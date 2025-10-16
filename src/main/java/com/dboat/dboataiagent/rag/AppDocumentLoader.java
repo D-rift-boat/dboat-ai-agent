@@ -4,17 +4,19 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.markdown.MarkdownDocumentReader;
 import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfig;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.resource.ResourceResolver;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 
+/***
+ * 本地资源加载器
+ * 基于springAI 的 markdown文档解析器进行文档切割  切割成 List<Document>
+ */
 @Component
 @Slf4j
 public class AppDocumentLoader {

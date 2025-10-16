@@ -11,6 +11,10 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/***
+ * 基于内存的本地向量库配置
+ * 将文档切割后的文档   经阿里 ebedding模型处理后   添加到本地向量库中
+ */
 @Component
 @Slf4j
 @RequiredArgsConstructor

@@ -1,7 +1,9 @@
 package com.dboat.dboataiagent.rag;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.model.transformer.KeywordMetadataEnricher;
 import org.springframework.ai.reader.markdown.MarkdownDocumentReader;
 import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfig;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
@@ -24,8 +26,11 @@ public class AppDocumentLoader {
 
 	private final ResourcePatternResolver resourcePatternResolver;
 
+	private final ChatModel dashScopeChatModel;
+
 	//  从类路径资源加载
-	AppDocumentLoader(ResourcePatternResolver resourcePatternResolver) {
+	AppDocumentLoader(ResourcePatternResolver resourcePatternResolver,ChatModel dashScopeChatModel) {
+		this.dashScopeChatModel = dashScopeChatModel;
 		this.resourcePatternResolver = resourcePatternResolver;
 	}
 
@@ -65,6 +70,19 @@ public class AppDocumentLoader {
 		TokenTextSplitter splitter = new TokenTextSplitter(1000, 400, 10, 5000, true);
 		List<Document> documentList = splitter.apply(docList);
 		return documentList;
+	}
+
+	public List<Document> getMetaInfoByKeyword(List<Document> docList) {
+		// 创建一个关键词元信息添加器
+		KeywordMetadataEnricher enricher = KeywordMetadataEnricher.builder(dashScopeChatModel)
+				.keywordCount(5)
+				.build();
+
+		// Or use custom templates
+		//KeywordMetadataEnricher enricher = KeywordMetadataEnricher.builder(chatModel)
+		//		.keywordsTemplate(YOUR_CUSTOM_TEMPLATE)
+		//		.build();
+		return enricher.apply(docList);
 	}
 
 }

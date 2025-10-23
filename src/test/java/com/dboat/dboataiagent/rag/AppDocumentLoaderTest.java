@@ -8,6 +8,7 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Lazy;
 
 import java.util.List;
 import java.util.Map;
@@ -21,6 +22,7 @@ class AppDocumentLoaderTest {
 	AppDocumentLoader appDocumentLoader;
 
 	@Autowired
+	@Lazy
 	VectorStore postgresqlVectorStore;
 
 	/***
@@ -30,6 +32,16 @@ class AppDocumentLoaderTest {
 	void loadMarkdown() {
 		List<Document> documents = appDocumentLoader.loadMarkdown();
 		System.out.println(documents);
+	}
+
+	/***
+	 * 文档切割转换测试（细化切割）
+	 */
+	@Test
+	void loadMarkdownAndTransform() {
+		List<Document> documents = appDocumentLoader.loadMarkdown();
+		List<Document> docList = appDocumentLoader.splitDocumentListByMyToken(documents);
+		System.out.println(docList);
 	}
 
 	@Test

@@ -6,6 +6,7 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.springframework.ai.vectorstore.pgvector.PgVectorStore.PgDistanceType.COSINE_DISTANCE;
@@ -18,7 +19,7 @@ public class AppPostgresqlVectorStoreConfig {
 	//private final EmbeddingModel dashScopeEmbeddingModel;
 	//private final JdbcTemplate jdbcTemplate;
 
-	@Bean
+	//@Bean
 	public VectorStore postgresqlVectorStore(JdbcTemplate jdbcTemplate, EmbeddingModel dashScopeEmbeddingModel) {
 		return PgVectorStore.builder(jdbcTemplate, dashScopeEmbeddingModel)
 				.dimensions(1536)                    // Optional: defaults to model dimensions or 1536

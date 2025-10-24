@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.model.transformer.KeywordMetadataEnricher;
+import org.springframework.ai.model.transformer.SummaryMetadataEnricher;
 import org.springframework.ai.reader.markdown.MarkdownDocumentReader;
 import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfig;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
@@ -28,10 +29,13 @@ public class AppDocumentLoader {
 
 	private final ChatModel dashScopeChatModel;
 
+	private final SummaryMetadataEnricher summaryMetadataEnricher;
+
 	//  从类路径资源加载
-	AppDocumentLoader(ResourcePatternResolver resourcePatternResolver,ChatModel dashScopeChatModel) {
+	AppDocumentLoader(ResourcePatternResolver resourcePatternResolver,ChatModel dashScopeChatModel,SummaryMetadataEnricher summaryMetadataEnricher) {
 		this.dashScopeChatModel = dashScopeChatModel;
 		this.resourcePatternResolver = resourcePatternResolver;
+		this.summaryMetadataEnricher = summaryMetadataEnricher;
 	}
 
 	/**
@@ -83,6 +87,11 @@ public class AppDocumentLoader {
 		//		.keywordsTemplate(YOUR_CUSTOM_TEMPLATE)
 		//		.build();
 		return enricher.apply(docList);
+	}
+
+	public List<Document> getMetaInfoBySummaryMetadataEnricher(List<Document> docList) {
+		// 创建一个摘要元信息添加器
+		return summaryMetadataEnricher.apply(docList);
 	}
 
 }

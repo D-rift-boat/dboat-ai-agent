@@ -58,6 +58,20 @@ class AppDocumentLoaderTest {
 		System.out.println(docList);
 	}
 
+	/***
+	 * 文档切割转换测试（细化切割   大模型辅助提取 摘要元信息）
+	 */
+	@Test
+	void loadMarkdownAndGetSummaryMetaInfo() {
+
+		Document doc1 = new Document("Content of document 1  我这里是在测试哦 文档切割转换测试（细化切割   大模型辅助提取 摘要元信息） 大模型都用中文回复");
+		Document doc2 = new Document("Content of document 2 明天准备去亚马逊入海口钓鱼  大模型都用中文回复");
+		List<Document> list = Arrays.asList(doc1, doc2);
+
+		List<Document> docList = appDocumentLoader.getMetaInfoBySummaryMetadataEnricher(list);
+		System.out.println(list);
+	}
+
 	@Test
 	void testPostgresqlVectorStore() {
 		List<Document> documents = List.of(

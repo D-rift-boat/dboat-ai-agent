@@ -1,9 +1,7 @@
-package com.dboat.dboataiagent.file;
+package com.dboat.dboataiagent.tool;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class FileOperationToolTest {
@@ -11,7 +9,8 @@ class FileOperationToolTest {
 	@Test
 	void readFile() {
 		String fileName = "垂钓手册.txt";
-		String content = FileOperationTool.readFile(fileName);
+		FileOperationTool fileOperationTool = new FileOperationTool();
+		String content = fileOperationTool.readFile(fileName);
 		System.out.println(content);
 	}
 
@@ -19,7 +18,8 @@ class FileOperationToolTest {
 	void wirteFile() {
 		String fileName = "垂钓手册.txt";
 		String content = "垂钓手册第一条：天下钓手 唯鱼是举";
-		String result = FileOperationTool.wirteFile(fileName, content);
+		FileOperationTool fileOperationTool = new FileOperationTool();
+		String result = fileOperationTool.wirteFile(fileName, content);
 		System.out.println(result);
 	}
 }

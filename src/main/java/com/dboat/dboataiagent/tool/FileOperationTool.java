@@ -1,4 +1,4 @@
-package com.dboat.dboataiagent.file;
+package com.dboat.dboataiagent.tool;
 
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IORuntimeException;
@@ -11,10 +11,10 @@ import org.springframework.ai.tool.annotation.ToolParam;
  */
 public class FileOperationTool {
 
-	private final static String FILE_DIR = FileConstant.FILE_SAVE_DIR + "/file";
+	private final String FILE_DIR = FileConstant.FILE_SAVE_DIR + "/file";
 
 	@Tool(description = "Read content from a file")
-	public static String readFile(@ToolParam(description = "Name of file to read") String fileName) {
+	public String readFile(@ToolParam(description = "Name of file to read") String fileName) {
 		String filePath = FILE_DIR + "/" + fileName;
 		String utf8String;
 		try {
@@ -26,7 +26,7 @@ public class FileOperationTool {
 	}
 
 	@Tool(description = "Write content to a file")
-	public static String wirteFile(@ToolParam(description = "Name of the file to write") String fileName,
+	public String wirteFile(@ToolParam(description = "Name of the file to write") String fileName,
 								   @ToolParam(description = "Content to write to the file") String content) {
 		String filePath = FILE_DIR + "/" + fileName;
 		try {

@@ -4,6 +4,7 @@ package com.dboat.dboataiagent.demo.app;
 import com.dboat.dboataiagent.advisor.ReReadingAdvisor;
 import com.dboat.dboataiagent.chatmermory.FileBasedChatMemory;
 import com.dboat.dboataiagent.entity.FishingReport;
+import com.dboat.dboataiagent.tool.FileOperationTool;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
@@ -17,6 +18,7 @@ import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.SystemPromptTemplate;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
+import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -202,5 +204,41 @@ public class MemoryApp {
 		return report;
 	}
 
+	/**
+	 * 写文件能力的 会话
+	 *
+	 * @param message
+	 * @param chatId
+	 */
+	public String doChatWithFileTool(String message, String chatId) {
+		String text = chatClient.prompt()
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.tools(new FileOperationTool())
+				.call()
+				.chatResponse()
+				.getResult().getOutput().getText();
+		return text;
+	}
 
+
+	@jakarta.annotation.Resource
+	private ToolCallback[] allTools;
+
+	/**
+	 * 拥有多个tool能力的 会话
+	 *
+	 * @param message
+	 * @param chatId
+	 */
+	public String doChatWithAllTool(String message, String chatId) {
+		String text = chatClient.prompt()
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.toolCallbacks(allTools)
+				.call()
+				.chatResponse()
+				.getResult().getOutput().getText();
+		return text;
+	}
 }

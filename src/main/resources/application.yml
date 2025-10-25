@@ -38,3 +38,4 @@ knife4j:
 logging:
   level:
     org.springframework.ai.chat.client.advisor: DEBUG
+    org.springframework.ai.tool: DEBUG

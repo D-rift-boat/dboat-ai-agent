@@ -35,7 +35,7 @@ public class ReReadingAdvisor implements BaseAdvisor {
 			.build()
 			.render();
 
-		chatClientRequest.context().put("test", chatClientRequest.prompt().getUserMessage().getText());
+		//chatClientRequest.context().put("test", chatClientRequest.prompt().getUserMessage().getText());
 
 		return chatClientRequest.mutate()
 			.prompt(chatClientRequest.prompt().augmentUserMessage(augmentedUserText))

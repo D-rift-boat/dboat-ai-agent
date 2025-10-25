@@ -78,9 +78,7 @@ public class AppDocumentLoader {
 
 	public List<Document> getMetaInfoByKeyword(List<Document> docList) {
 		// 创建一个关键词元信息添加器
-		KeywordMetadataEnricher enricher = KeywordMetadataEnricher.builder(dashScopeChatModel)
-				.keywordCount(5)
-				.build();
+		KeywordMetadataEnricher enricher = new KeywordMetadataEnricher(dashScopeChatModel, 5);
 
 		// Or use custom templates
 		//KeywordMetadataEnricher enricher = KeywordMetadataEnricher.builder(chatModel)

@@ -222,6 +222,7 @@ public class MemoryApp {
 	}
 
 
+	// 获取所有tool方法
 	@jakarta.annotation.Resource
 	private ToolCallback[] allTools;
 

@@ -53,4 +53,14 @@ class MemoryAppTest {
 	void doChatWithDashVectorStore() {
 		FishingReport fishingReport = memoryApp.doChatWithDashVectorStore("现在是2025.10.16 我在浙江千岛湖  我目标是钓鲤鱼、草鱼怎么搞", "3");
 	}
+
+	@Test
+	void doChatWithFormat() {
+	}
+
+	@Test
+	void doChatWithLocalMcp() {
+		String chat = memoryApp.doChatWithLocalMcp("今天是2025.10.30，明天我要在浙江千岛湖 给我推荐一个钓鱼地点","102");
+		System.out.println(chat);
+	}
 }

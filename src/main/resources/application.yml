@@ -8,6 +8,33 @@ spring:
     name: dboat-ai-agent
   profiles:
     active: local
+  ai:
+    mcp:
+      enabled: true
+      name: my-mcp-client
+      version: 1.0.0
+      request-timeout: 30s
+      type: SYNC
+      client:
+        stdio:
+          root-change-notification: true
+          servers-configuration: classpath:mcp-servers.json
+#          connections:
+#            server1:
+#              command: /path/to/server
+#              args:
+#                - --port=8080
+#                - - --mode=production
+#              env:
+#                API_KEY: your-api-key
+#                DEBUG: "true"
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8080
+
+
+
 #  ai:
 #    vectorstore:
 #      pgvector:

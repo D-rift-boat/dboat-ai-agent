@@ -1,10 +1,12 @@
 package com.dboat.dboataiagent.demo.app;
 
 
+import com.dboat.dboataiagent.advisor.MyLoggerAdvisor;
 import com.dboat.dboataiagent.advisor.ReReadingAdvisor;
 import com.dboat.dboataiagent.chatmermory.FileBasedChatMemory;
 import com.dboat.dboataiagent.entity.FishingReport;
 import com.dboat.dboataiagent.tool.FileOperationTool;
+import io.modelcontextprotocol.client.McpSyncClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
@@ -19,7 +21,9 @@ import org.springframework.ai.chat.prompt.SystemPromptTemplate;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
@@ -242,4 +246,37 @@ public class MemoryApp {
 				.getResult().getOutput().getText();
 		return text;
 	}
+
+	// 获取 所有 mcp 方法
+	@jakarta.annotation.Resource
+	private ToolCallbackProvider toolCallbackProvider;
+
+	@Autowired
+	private List<McpSyncClient> mcpSyncClients;  // For sync client  拿到所有 mcp 同步方法
+
+	/**
+	 * 远程 sse mcp
+	 * @param message
+	 * @param chatId
+	 * @return
+	 */
+	public String doChatWithLocalMcp(String message, String chatId) {
+
+		//除以下方法外  也可
+		//  ToolCallback[] toolCallbacks = toolCallbackProvider.getToolCallbacks();   拿到
+		ChatResponse response = chatClient.prompt()
+				.toolCallbacks(toolCallbackProvider)
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.advisors(new MyLoggerAdvisor())  //日志监控
+				.call()
+				.chatResponse();
+		String content = response.getResult().getOutput().getText();
+		log.info("content: {}", content);
+		return content;
+	}
+
+
+
+
 }

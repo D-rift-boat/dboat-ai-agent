@@ -255,7 +255,7 @@ public class MemoryApp {
 	private List<McpSyncClient> mcpSyncClients;  // For sync client  拿到所有 mcp 同步方法
 
 	/**
-	 * 远程 sse mcp
+	 * stdio方式调用 本地mcp server
 	 * @param message
 	 * @param chatId
 	 * @return

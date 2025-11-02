@@ -3,7 +3,7 @@ spring:
   application:
     name: image-mcp-server
   profiles:
-    active: sse
+    active: stdio
 server:
   port: 8088
 pexels:

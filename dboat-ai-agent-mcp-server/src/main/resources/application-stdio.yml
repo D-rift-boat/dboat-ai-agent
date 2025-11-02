@@ -6,3 +6,5 @@ spring:
         name: image-mcp-server
         version: 1.0.0
         type: SYNC
+        # sse
+        stdio: true

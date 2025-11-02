@@ -251,8 +251,8 @@ public class MemoryApp {
 	@jakarta.annotation.Resource
 	private ToolCallbackProvider toolCallbackProvider;
 
-	@Autowired
-	private List<McpSyncClient> mcpSyncClients;  // For sync client  拿到所有 mcp 同步方法
+	//@Autowired
+	//private List<McpSyncClient> mcpSyncClients;  // For sync client  拿到所有 mcp 同步方法
 
 	/**
 	 * stdio方式调用 本地mcp server
@@ -262,6 +262,28 @@ public class MemoryApp {
 	 */
 	public String doChatWithLocalMcp(String message, String chatId) {
 
+		//除以下方法外  也可
+		//  ToolCallback[] toolCallbacks = toolCallbackProvider.getToolCallbacks();   拿到
+		ChatResponse response = chatClient.prompt()
+				.toolCallbacks(toolCallbackProvider)
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.advisors(new MyLoggerAdvisor())  //日志监控
+				.call()
+				.chatResponse();
+		String content = response.getResult().getOutput().getText();
+		log.info("content: {}", content);
+		return content;
+	}
+
+
+	/**
+	 * sse 方式远程调用 mcp server
+	 * @param message
+	 * @param chatId
+	 * @return
+	 */
+	public String doChatWithSSEMcp(String message, String chatId) {
 		//除以下方法外  也可
 		//  ToolCallback[] toolCallbacks = toolCallbackProvider.getToolCallbacks();   拿到
 		ChatResponse response = chatClient.prompt()

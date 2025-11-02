@@ -1,0 +1,12 @@
+# Using spring-ai-starter-mcp-server-webmvc
+spring:
+  application:
+    name: image-mcp-server
+  profiles:
+    active: sse
+server:
+  port: 8088
+pexels:
+  api:
+    url: https://api.pexels.com/v1/search
+    key: <your-api-key>

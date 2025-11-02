@@ -1,0 +1,17 @@
+# Using spring-ai-starter-mcp-server-webmvc
+spring:
+  ai:
+    mcp:
+      server:
+        name: image-mcp-server
+        version: 1.0.0
+        type: SYNC
+        instructions: "This server provides image information tools and resources"
+        # sse
+        stdio: false
+#        sse-message-endpoint: /mcp/localImage
+        capabilities:
+          tool: true
+          resource: true
+          prompt: true
+          completion: true

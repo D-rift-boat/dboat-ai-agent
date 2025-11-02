@@ -63,4 +63,11 @@ class MemoryAppTest {
 		String chat = memoryApp.doChatWithLocalMcp("今天是2025.10.30，明天我要在浙江千岛湖 给我推荐一个钓鱼地点","102");
 		System.out.println(chat);
 	}
+
+
+	@Test
+	void doChatWithLocalMcServer() {
+		String chat = memoryApp.doChatWithSSEMcp("去服务器找下  1.png 这个图片","103");
+		System.out.println(chat);
+	}
 }

@@ -6,7 +6,6 @@ import com.dboat.dboataiagent.advisor.ReReadingAdvisor;
 import com.dboat.dboataiagent.chatmermory.FileBasedChatMemory;
 import com.dboat.dboataiagent.entity.FishingReport;
 import com.dboat.dboataiagent.tool.FileOperationTool;
-import io.modelcontextprotocol.client.McpSyncClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
@@ -23,17 +22,17 @@ import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 
 import java.util.List;
 import java.util.Map;
 
 @Component
 @Slf4j
-public class MemoryApp {
+public class FishMemoryApp {
 
 	private final ChatClient chatClient;
 
@@ -45,7 +44,7 @@ public class MemoryApp {
 	private ChatClient dashScopeChatClientWithLocalMemory;
 
 
-	public MemoryApp(ChatModel dashscopeChatModel) {
+	public FishMemoryApp(ChatModel dashscopeChatModel) {
 		// 初始化基于内存的对话记忆
 		//MessageWindowChatMemory chatMemory = MessageWindowChatMemory.builder()
 		//		.chatMemoryRepository(new InMemoryChatMemoryRepository())
@@ -299,6 +298,18 @@ public class MemoryApp {
 	}
 
 
-
-
+	//SSE 传输（半双工）  流式响应
+	public Flux<String> dochatWithSSE(String message, String chatId) {
+		// 直接 返回chatResponse 中的  content内容即可（即 String text = chatResponse.getResult().getOutput().getText()）
+		Flux<String> flux = chatClient
+				.prompt()
+				.system("你是野钓顾问")
+				.user(message)
+				.advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, chatId))
+				.stream()
+				.content();
+		// subscribe 监听flux 响应式内容    可以相当于异步执行额外的方法   这里监听到flux内容 就打一下日志
+		flux.subscribe(content -> log.info("content: {}", content));
+		return flux;
+	}
 }

@@ -23,7 +23,7 @@ public class PdfGenerationTool {
 	public String generatePdf(
 			@ToolParam(description = "PDF fileName (do not include .pdf suffix, e.g. 'report2025')") String fileName,
 			@ToolParam(description = "Text content to be written into PDF (support line breaks with \\n)") String content) {
-		String fileDir = FileConstant.FILE_SAVE_DIR + "/pdf";
+		String fileDir = FileConstant.FILE_SAVE_DIR + "\\pdf";
 
 		// 1. 校验入参
 		if (fileName == null || fileName.trim().isEmpty()) {

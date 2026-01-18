@@ -162,12 +162,6 @@ This project is licensed under the [MIT License](LICENSE).
 
 Issues and Pull Requests are welcome to help improve the project.
 
-## Contact
-
-For questions or suggestions, please contact us through:
-- Submit Issues: [GitHub Issues](https://github.com/your-username/dboat-ai-agent/issues)
-- Email: your-email@example.com
-
 ---
 
 **Note**: Please ensure API keys and related services are properly configured before use.

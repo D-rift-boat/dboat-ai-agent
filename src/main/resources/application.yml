@@ -15,14 +15,14 @@ spring:
       version: 1.0.0
       request-timeout: 30s
       type: SYNC
-      client:
+#      client:
 #        stdio:
 #          root-change-notification: true
 #          servers-configuration: classpath:mcp-servers.json
-        sse:
-          connections:
-            server1:
-              url: http://localhost:8088
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8088
 #              sse-endpoint: /mcp/localImage
 #          connections:
 #            server1:

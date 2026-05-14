@@ -82,7 +82,7 @@ dboat-ai-agent/
 
 1. 克隆项目
 ```bash
-git clone https://github.com/your-username/dboat-ai-agent.git
+git clone https://github.com/D-rift-boat/dboat-ai-agent.git
 cd dboat-ai-agent
 ```
 
@@ -161,6 +161,12 @@ public class CustomTool implements ToolCallback {
 ## 贡献指南
 
 欢迎提交Issue和Pull Request来帮助改进项目。
+
+## 联系方式
+
+如有问题或建议，请通过以下方式联系：
+- 提交Issue: [GitHub Issues](https://github.com/your-username/dboat-ai-agent/issues)
+- 邮箱: your-email@example.com
 
 ---
 

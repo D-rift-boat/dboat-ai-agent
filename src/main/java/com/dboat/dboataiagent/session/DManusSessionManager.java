@@ -96,4 +96,12 @@ public class DManusSessionManager {
         sessionMap.clear();
         log.info("已清理所有会话");
     }
+
+    /**
+     * 获取会话映射（用于智能创建会话）
+     * @return 会话映射
+     */
+    public Map<String, DManus> getSessionMap() {
+        return sessionMap;
+    }
 }

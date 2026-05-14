@@ -50,7 +50,7 @@ public class DManusStreamController {
     @Operation(summary = "创建新会话", description = "创建一个新的DManus智能体会话，返回会话ID")
     public ResponseEntity<Map<String, String>> createSession() {
         // 创建新的DManus实例
-        String sessionId = sessionManager.createSession(new DManus(allTools, dashScopeChatModel);
+        String sessionId = sessionManager.createSession(new DManus(allTools, dashScopeChatModel));
         Map<String, String> response = new HashMap<>();
         response.put("sessionId", sessionId);
         response.put("message", "会话创建成功");
@@ -106,19 +106,49 @@ public class DManusStreamController {
     }
 
     /**
-     * 同步执行智能体任务
+     * 流式执行智能体任务
      * @param sessionId 会话ID
      * @param prompt 用户提示
-     * @return 执行结果
+     * @return SSE流
      */
-    @PostMapping("/session/{sessionId}/chat")
-    @Operation(summary = "同步执行任务", description = "同步执行DManus智能体任务")
-    public SseEmitter runAsyncStream(
+    @PostMapping("/session/{sessionId}/doChatWithManus")
+    @Operation(summary = "流式执行任务", description = "使用DManus.runAsyncStream方法流式执行任务")
+    public SseEmitter doChatWithManus(
             @Parameter(description = "会话ID") @PathVariable String sessionId,
             @Parameter(description = "用户提示") @RequestParam String prompt) {
-
+        
         DManus dManus = sessionManager.getSession(sessionId);
+        
+        if (dManus == null) {
+            // 创建一个错误SSE并立即完成
+            SseEmitter errorEmitter = new SseEmitter();
+            try {
+                errorEmitter.send(SseEmitter.event()
+                        .name("error")
+                        .data("会话不存在"));
+                errorEmitter.complete();
+            } catch (IOException e) {
+                errorEmitter.completeWithError(e);
+            }
+            return errorEmitter;
+        }
+        
+        if (dManus.getAgentState() == AgentState.RUNNING) {
+            // 创建一个错误SSE并立即完成
+            SseEmitter errorEmitter = new SseEmitter();
+            try {
+                errorEmitter.send(SseEmitter.event()
+                        .name("error")
+                        .data("会话正在执行中，请等待完成后再试"));
+                errorEmitter.complete();
+            } catch (IOException e) {
+                errorEmitter.completeWithError(e);
+            }
+            return errorEmitter;
+        }
+        
+        // 使用DManus的runAsyncStream方法
         return dManus.runAsyncStream(prompt);
-
     }
+
 }
